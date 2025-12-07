@@ -1,12 +1,24 @@
 <?php
 require('db.php');
 
-$sql = "SELECT * FROM jobs ORDER BY id DESC";
-$result = $conn->query($sql);
+$search_query = "";
+$location_query = "";
+$sql = "SELECT * FROM jobs WHERE 1=1";
 
-if (!$result) {
-  die("Error fetching jobs: " . $conn->error);
+if (isset($_GET['keyword']) && !empty($_GET['keyword'])) {
+  $keyword = $conn->real_escape_string($_GET['keyword']);
+  $sql .= " AND post_name LIKE '%$keyword%'";
+  $search_query = $_GET['keyword'];
 }
+
+if (isset($_GET['location']) && !empty($_GET['location'])) {
+  $location = $conn->real_escape_string($_GET['location']);
+  $sql .= " AND address LIKE '%$location%'";
+  $location_query = $_GET['location'];
+}
+
+$sql .= " ORDER BY id DESC";
+$result = $conn->query($sql);
 ?>
 
 <!DOCTYPE html>
@@ -36,6 +48,14 @@ if (!$result) {
 
   <section class="job container">
     <h3>Browse Job</h3>
+
+    <section class="container search-bar">
+      <form action="jobs.php" method="GET" style="flex-direction: row; background: none; gap: 10px;">
+        <input type="text" name="keyword" placeholder="Job Title (e.g., Web Developer)" value="<?php echo htmlspecialchars($search_query); ?>">
+        <input type="text" name="location" placeholder="Location (e.g., Dhaka)" value="<?php echo htmlspecialchars($location_query); ?>">
+        <button type="submit" class="btn">Search</button>
+      </form>
+    </section>
 
     <div class="job-cards">
 
@@ -67,7 +87,7 @@ if (!$result) {
           </div>
       <?php
         }
-      } 
+      }
       ?>
 
     </div>

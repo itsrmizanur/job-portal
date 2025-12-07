@@ -4,20 +4,25 @@
   box-sizing: border-box;
   list-style-type: none;
 }
+
 img {
   width: 100%;
 }
+
 a {
   text-decoration: none;
 }
+
 .container {
-  max-width: 1000px;
+  max-width: 1200px;
+  width: 90%;
   margin: 0 auto;
 }
 
 .footer {
   padding: 24px 0;
 }
+
 .footer p {
   text-align: center;
 }
@@ -33,11 +38,13 @@ a {
 .logo {
   font-size: 24px;
 }
+
 .menu ul {
   display: flex;
   gap: 5px;
 }
-.menu ul li a{
+
+.menu ul li a {
   padding: 8px 16px;
   color: black;
 }
@@ -48,6 +55,7 @@ a {
   border: 1px solid transparent;
   border-radius: 8px;
 }
+
 .menu-right button a {
   color: black;
 }
@@ -61,27 +69,33 @@ a {
   align-items: center;
   margin: 16px;
 }
+
 .hero-right,
 .hero-left {
   flex: 50%;
 }
+
 .hero-left {
   margin: 0 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
+
 .hero-btns {
   display: flex;
   gap: 16px;
 }
+
 .hero-btns button {
   padding: 8px 16px;
 }
+
 .hero-btns button a,
-.hero-btns button a:visited{
+.hero-btns button a:visited {
   color: black;
 }
+
 /* hero css ends */
 
 /* categories css  */
@@ -105,15 +119,18 @@ a {
   justify-content: center;
   gap: 16px;
 }
+
 .cat-card {
   width: 150px;
   padding: 8px;
   border: 1px solid black;
   border-radius: 8px;
 }
+
 .cat-icon {
   margin: 0 auto;
 }
+
 /* categories css ends */
 
 /* job card css  */
@@ -122,35 +139,39 @@ a {
   margin: 32px auto;
   padding: 32px 0;
 }
+
 .job>h3 {
   text-align: center;
 
 }
+
 .job-cards {
-  margin: 24px auto;
   display: grid;
-  grid-template-columns: repeat(3, 300px);
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
   justify-content: center;
 }
+
 .job-card {
-  width: 300px;
-  padding: 24px 16px;
-  background-color: rgb(255, 255, 255);
-  border-radius: 8px;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
+
 .job-up {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
+
 .job-up h4 {
   font-size: 16px;
 }
+
 .job-up h5 {
   text-align: right;
   font-weight: normal;
 }
+
 .job-card p {
   font-size: 14px;
   border: 1px solid black;
@@ -159,55 +180,66 @@ a {
   border-radius: 4px;
   margin: 4px 0;
 }
+
 .job-salary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 16px;
 }
+
 .job-salary h5 {
   font-weight: normal;
 }
+
 .job-details {
   display: flex;
   justify-content: center;
 }
+
 .job-details button {
   margin-top: 16px;
   padding: 8px 16px;
 }
-.job-details button a{
+
+.job-details button a {
   color: black;
 }
+
 .browse-more-jobs {
   display: flex;
   justify-content: center;
   margin-top: 30px;
 }
+
 .browse-more-jobs button {
   padding: 8px 16px;
 }
 
-.browse-more-jobs button a{
+.browse-more-jobs button a {
   color: black;
 }
+
 /* job card css ends */
 
 /* job post form design  */
 .job-post {
-  padding: 32px ;
+  padding: 32px;
   background-color: rgb(223, 223, 223);
 }
+
 .job-post h3 {
   text-align: center;
   margin: 8px auto;
   font-size: 24px;
 }
+
 form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
+
 form div {
   display: flex;
   flex-direction: column;
@@ -217,69 +249,107 @@ form div {
   border-radius: 8px;
   background-color: rgb(235, 231, 231);
 }
+
 form div input {
   width: 100%;
   height: 40px;
   padding-left: 8px;
 }
+
 #description {
   height: 100px;
 }
+
 .submit {
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
 #submit {
   width: max-content;
   padding: 8px 16px;
 }
+
 /* job post form design ends */
 
 
 /* job details design  */
 .details-container {
-      padding: 40px 20px;
-      background-color: rgb(245, 245, 245);
-    }
+  padding: 40px 20px;
+  background-color: rgb(245, 245, 245);
+}
 
-    .details-header {
-      border-bottom: 2px solid #ccc;
-      padding-bottom: 20px;
-      margin-bottom: 30px;
-    }
+.details-header {
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
 
-    .details-header h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
+.details-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
 
-    .details-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      color: #555;
-    }
+.details-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  color: #555;
+}
 
-    .details-description h2 {
-      margin-top: 30px;
-      margin-bottom: 10px;
-    }
+.details-description h2 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
 
-    .details-description p {
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
+.details-description p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
 
-    .apply-btn {
-      display: inline-block;
-      padding: 10px 20px;
-      font-size: 18px;
-      background-color: #000;
-      color: #fff;
-      border-radius: 8px;
-      text-align: center;
-      margin-top: 20px;
-    }
+.apply-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #000;
+  color: #fff;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 20px;
+}
+
 /* job details design ends */
+
+
+
+/* Mobile Responsive Breakpoint */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    /* Image on top for mobile */
+    margin: 10px;
+  }
+
+  .hero-left,
+  .hero-right {
+    flex: 100%;
+    text-align: center;
+  }
+
+  .hero-btns {
+    justify-content: center;
+  }
+}
