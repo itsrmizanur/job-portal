@@ -6,13 +6,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./css/style.css" />
-  <title>ABC JOB | Browse Jobs</title>
+  <title>Lok Lagbe | Browse Jobs</title>
 </head>
 
 <body>
   <section class="container">
     <div class="navbar">
-      <div class="logo">ABC JOB PORTAL</div>
+      <div class="logo">Lok Lagbe</div>
       <div class="menu">
         <ul>
           <li><a href="./index.php">Home</a></li>

@@ -8,14 +8,14 @@ require('jobs9.php')
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABC JOB | Home</title>
+  <title>Lok Lagbe | Home</title>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 
 <body>
   <section class="container">
     <div class="navbar">
-      <div class="logo">ABC JOB PORTAL</div>
+      <div class="logo">Lok Lagbe</div>
       <div class="menu">
         <ul>
           <li><a href="./index.php">Home</a></li>
