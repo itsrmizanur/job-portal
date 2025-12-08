@@ -1,76 +1,47 @@
+<?php
+require('includes/db.php');
+require('includes/header.php');
+require('includes/auth_check.php'); // Only logged in users
 
-<!DOCTYPE html>
-<html lang="en">
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+  $uid = $_SESSION['user_id'];
+  $title = $conn->real_escape_string($_POST['title']);
+  $company = $conn->real_escape_string($_POST['company_name']);
+  $type = $conn->real_escape_string($_POST['job_type']);
+  $loc = $conn->real_escape_string($_POST['location']);
+  $sal = $conn->real_escape_string($_POST['salary']);
+  $desc = $conn->real_escape_string($_POST['description']);
+  $deadline = $conn->real_escape_string($_POST['deadline']);
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./css/style.css" />
-  <title>Lok Lagbe | Browse Jobs</title>
-</head>
+  $sql = "INSERT INTO job_posts (user_id, title, company_name, job_type, location, salary, description, deadline) 
+            VALUES ('$uid', '$title', '$company', '$type', '$loc', '$sal', '$desc', '$deadline')";
 
-<body>
-  <section class="container">
-    <div class="navbar">
-      <div class="logo">Lok Lagbe</div>
-      <div class="menu">
-        <ul>
-          <li><a href="./index.php">Home</a></li>
-          <li><a href="./jobs.php">Browse Job</a></li>
-          <li><a href="./post-job.php">Post Job</a></li>
-        </ul>
+  if ($conn->query($sql)) {
+    echo "<script>alert('Job Posted Successfully!'); window.location='dashboard.php';</script>";
+  } else {
+    echo "Error: " . $conn->error;
+  }
+}
+?>
+<div class="container">
+  <div class="form-wrap">
+    <h2>Post a New Job</h2>
+    <form method="POST">
+      <div class="form-group"><label>Job Title</label><input type="text" name="title" required></div>
+      <div class="form-group"><label>Company Name</label><input type="text" name="company_name" required></div>
+      <div class="form-group"><label>Job Type</label>
+        <select name="job_type">
+          <option>Full Time</option>
+          <option>Part Time</option>
+          <option>Contract</option>
+        </select>
       </div>
-
-    </div>
-  </section>
-  <section class="container job-post">
-    <h3>Post New Job Opening</h3>
-    <form action="./submit.php" method="post">
-      <div>
-        <!-- name  -->
-        <label for="company_name">Company Name:</label><br>
-        <input required type="text" id="company_name" name="company_name" placeholder="ABC Development Company Ltd.">
-      </div>
-
-      <!-- address  -->
-      <div>
-        <label for="address">Address:</label><br>
-        <input required type="text" id="address" name="address" placeholder="House: 1, Road: 2, Abc City, Abc Counter">
-      </div>
-
-      <!-- post_name  -->
-      <div>
-        <label for="post_name">Job Post Title:</label><br>
-        <input required type="text" id="post_name" name="post_name" placeholder="Web Developer / Digital Marketer / SEO Specialist">
-      </div>
-      <!-- job_position  -->
-      <div>
-        <label for="job_position">Job Position:</label><br>
-        <input required type="text" id="job_position" name="job_position" placeholder="Internship / Full-Time / Part-Time">
-      </div>
-      <!-- website  -->
-      <div>
-        <label for="website">Website:</label><br>
-        <input required type="text" id="website" name="website" placeholder="www.abcompany.com">
-      </div>
-      <!-- salary  -->
-      <div>
-        <label for="salary">Monthly Salary:</label><br>
-        <input required type="text" id="salary" name="salary" placeholder="70000">
-      </div>
-      <!-- description  -->
-      <div>
-        <label for="description">Job Description:</label><br>
-        <input required type="text" id="description" name="description" placeholder="Details about the job">
-      </div>
-      <div class="submit">
-        <input id="submit" type="submit" name="submit" value="Submit">
-      </div>
+      <div class="form-group"><label>Location</label><input type="text" name="location" required></div>
+      <div class="form-group"><label>Salary (BDT)</label><input type="number" name="salary" required></div>
+      <div class="form-group"><label>Deadline</label><input type="date" name="deadline" required></div>
+      <div class="form-group"><label>Description</label><textarea name="description" rows="5" required></textarea></div>
+      <button type="submit" class="btn-submit">Publish Job</button>
     </form>
-  </section>
-  <section class="container footer">
-    <p>All Rights Reserved @2025</p>
-  </section>
-</body>
-
-</html>
+  </div>
+</div>
+<?php require('includes/footer.php'); ?>
